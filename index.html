@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AR Smart Lab Tutor</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- A-Frame -->
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+
+  <!-- MindAR -->
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Top Information Box -->
+  <div id="infoBox">
+    <h2>AR Smart Lab Tutor</h2>
+    <p>Scan the heart marker to view the AR heart learning model.</p>
+
+    <div class="btnGroup">
+      <button onclick="showStep(1)">Step 1</button>
+      <button onclick="showStep(2)">Step 2</button>
+      <button onclick="showStep(3)">Step 3</button>
+      <button onclick="showQuiz()">Start Quiz</button>
+    </div>
+
+    <p id="stepText">Click a step to start learning.</p>
+  </div>
+
+  <!-- Quiz Box -->
+  <div id="quizBox" class="hidden">
+    <h3>Quick Quiz</h3>
+
+    <p id="question"></p>
+
+    <div id="options"></div>
+
+    <p id="result"></p>
+
+    <button id="nextBtn" onclick="nextQuestion()" class="hidden">Next Question</button>
+    <button id="restartBtn" onclick="restartQuiz()" class="hidden">Restart Quiz</button>
+  </div>
+
+  <!-- AR Scene -->
+  <a-scene
+    mindar-image="imageTargetSrc: assets/heart-target.mind; autoStart: true;"
+    color-space="sRGB"
+    renderer="colorManagement: true, physicallyCorrectLights"
+    vr-mode-ui="enabled: false"
+    device-orientation-permission-ui="enabled: false"
+    embedded>
+
+    <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+
+    <!-- Target Marker -->
+    <a-entity mindar-image-target="targetIndex: 0">
+
+      <!-- Heart-like model using shapes -->
+      <a-sphere
+        position="-0.15 0.1 0"
+        radius="0.25"
+        color="#e63946">
+      </a-sphere>
+
+      <a-sphere
+        position="0.15 0.1 0"
+        radius="0.25"
+        color="#e63946">
+      </a-sphere>
+
+      <a-cone
+        position="0 -0.22 0"
+        radius-bottom="0.35"
+        radius-top="0.05"
+        height="0.6"
+        color="#e63946"
+        rotation="180 0 0"
+        animation="property: rotation; to: 180 360 0; loop: true; dur: 5000">
+      </a-cone>
+
+      <!-- Blood flow representation -->
+      <a-cylinder
+        position="-0.45 0.25 0"
+        radius="0.025"
+        height="0.5"
+        color="blue"
+        rotation="0 0 45">
+      </a-cylinder>
+
+      <a-cylinder
+        position="0.45 0.25 0"
+        radius="0.025"
+        height="0.5"
+        color="red"
+        rotation="0 0 -45">
+      </a-cylinder>
+
+      <!-- Labels -->
+      <a-text
+        value="Human Heart"
+        position="0 -0.75 0"
+        align="center"
+        color="white"
+        scale="0.45 0.45 0.45">
+      </a-text>
+
+      <a-text
+        value="Blue: Oxygen-poor blood"
+        position="-0.55 0.65 0"
+        align="center"
+        color="blue"
+        scale="0.25 0.25 0.25">
+      </a-text>
+
+      <a-text
+        value="Red: Oxygen-rich blood"
+        position="0.55 0.65 0"
+        align="center"
+        color="red"
+        scale="0.25 0.25 0.25">
+      </a-text>
+
+      <a-text
+        value="AR Practical Learning"
+        position="0 -0.95 0"
+        align="center"
+        color="#00eaff"
+        scale="0.35 0.35 0.35">
+      </a-text>
+
+    </a-entity>
+  </a-scene>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "ar-smart-lab-tutor",
+  "version": "1.0.0",
+  "description": "AR Smart Lab Tutor WebAR Prototype",
+  "main": "script.js",
+  "scripts": {
+    "start": "vite"
+  },
+  "dependencies": {
+    "vite": "^5.0.0"
+  }
+}
